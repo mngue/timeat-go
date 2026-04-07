@@ -83,14 +83,15 @@ func getTimezoneByLatLng(lat, lng float64) (tz string, err error) {
 }
 
 func resolveTimezone(location string) (tz string, city string, err error) {
+	if strings.EqualFold(location, "utc") {
+		return "UTC", "UTC", nil
+	}
+
 	key := strings.ToLower(strings.TrimSpace(location))
 	cache := loadCache()
 
 	if found, ok := cache[key]; ok {
 		return found.Timezone, found.City, nil
-	}
-	if strings.EqualFold(location, "utc") {
-		return "UTC", "UTC", nil
 	}
 
 	lat, lng, address, err := geocode(location)

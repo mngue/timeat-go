@@ -13,7 +13,7 @@ type cacheEntry struct {
 
 func cachePath() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".cache", "tz", "cache.json")
+	return filepath.Join(home, ".cache", "timeat", "cache.json")
 }
 
 func loadCache() map[string]cacheEntry {
